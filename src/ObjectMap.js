@@ -128,7 +128,7 @@ const ldset = (obj, path = '', val) => {
       // a value on an existing non object type
       // Example ldSet({ foo: 'HelloWorld' }, 'foo.bar', 'Hello World')
       // ==> { foo: { bar: 'HelloWorld' } }
-      if (typeof res[key] !== 'object') {
+      if (typeof res[key] !== 'object' || res[key] === null) {
         if (Number.isInteger(+arr[i + 1])) {
           res[key] = [];
         } else {
@@ -303,7 +303,7 @@ export class ObjectMap {
     let newObj = Array.isArray(obj) ? [] : {};
     Object.keys(obj).forEach(key => {
       // Its an object recur
-      if (typeof obj[key] === 'object') {
+      if (typeof obj[key] === 'object' && obj[key] !== null) {
         newObj[key] = ObjectMap.purge(obj[key]);
         // If its empty after purge delete
         if (Object.keys(newObj[key]).length === 0) {

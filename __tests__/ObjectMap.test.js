@@ -94,6 +94,25 @@ describe('ObjectMap', () => {
         expect(actual).toEqual(expected);
       });
 
+      it('should set a nested value through a null intermediate', () => {
+        const actual = { foo: null };
+        ObjectMap.set(actual, 'foo.bar', 3);
+        expect(actual).toEqual({ foo: { bar: 3 } });
+      });
+
+      it('should set an array value through a null intermediate', () => {
+        const actual = { foo: null };
+        ObjectMap.set(actual, 'foo[1]', 3);
+        expect(actual).toEqual({ foo: [undefined, 3] });
+      });
+
+      it('should purge undefined values but keep null values', () => {
+        expect(ObjectMap.purge({ foo: null, bar: undefined, baz: { qux: null } })).toEqual({
+          foo: null,
+          baz: { qux: null }
+        });
+      });
+
       it('should set a value in an array to undefined', () => {
         const expected = { foo: { bar: ['baz', 'taz', undefined] } };
         const actual = { foo: { bar: ['baz', 'taz', 'raz'] } };

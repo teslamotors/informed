@@ -1,4 +1,6 @@
 import {
+  validateMaxLength,
+  validateMinLength,
   informedFormat,
   getParentPath,
   getSchemaPathFromJsonPath,
@@ -8,6 +10,33 @@ import {
 
 // prettier-ignore
 describe('Utils', () => {
+
+  describe('length validators on number values', () => {
+    const noMsg = () => undefined;
+
+    it('validateMaxLength rejects a number with too many digits', () => {
+      expect(validateMaxLength(1234567890, 5, noMsg)).toBe(
+        'This field should NOT be more than 5 characters'
+      );
+    });
+
+    it('validateMinLength rejects a number with too few digits', () => {
+      expect(validateMinLength(1, 5, noMsg)).toBe(
+        'This field should NOT be shorter than 5 characters'
+      );
+    });
+
+    it('validateMaxLength still ignores null and undefined', () => {
+      expect(validateMaxLength(undefined, 5, noMsg)).toBe(undefined);
+      expect(validateMaxLength(null, 5, noMsg)).toBe(undefined);
+    });
+
+    it('validateMaxLength still works on strings and arrays', () => {
+      expect(validateMaxLength('abcdef', 5, noMsg)).toBeTruthy();
+      expect(validateMaxLength([1, 2, 3, 4, 5, 6], 5, noMsg)).toBeTruthy();
+      expect(validateMaxLength([1, 2], 5, noMsg)).toBe(undefined);
+    });
+  });
 
   describe('getParentPath', () => {
 

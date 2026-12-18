@@ -280,8 +280,16 @@ export const validateMin = (value, min, getErrorMessage) => {
   return undefined;
 };
 
+const getLength = value => {
+  if (value == null) return undefined;
+  // Numbers have no .length, so a maxLength/minLength on a number field was
+  // silently ignored. Compare the digits the user actually typed instead.
+  if (typeof value === 'number') return String(value).length;
+  return value.length;
+};
+
 export const validateMaxLength = (value, maxLength, getErrorMessage) => {
-  if (maxLength != null && value?.length > maxLength) {
+  if (maxLength != null && getLength(value) > maxLength) {
     return (
       getErrorMessage('maxLength') ||
       `This field should NOT be more than ${maxLength} characters`
@@ -291,7 +299,7 @@ export const validateMaxLength = (value, maxLength, getErrorMessage) => {
 };
 
 export const validateMinLength = (value, minLength, getErrorMessage) => {
-  if (minLength != null && value?.length < minLength) {
+  if (minLength != null && getLength(value) < minLength) {
     return (
       getErrorMessage('minLength') ||
       `This field should NOT be shorter than ${minLength} characters`

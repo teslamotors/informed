@@ -1219,7 +1219,10 @@ export class FormController {
         .asyncValidate(value, this.state.values)
         .then(res => {
           this.state.validating = this.state.validating - 1;
-          const stale = this.validationRequests.get(name).uuid !== uuid;
+          // The request entry is deleted as soon as any request for this field is
+          // recorded, so a second in-flight validation finds nothing here.
+          const request = this.validationRequests.get(name);
+          const stale = !request || request.uuid !== uuid;
 
           // What in the hell is invalid and why do I need it??
           // 1. User types ddddd ( 5 inputs so we pass sync validation )
@@ -1228,8 +1231,7 @@ export class FormController {
           // 4. The second user backspaces, sync has error so async never "re-occurs"
           // 5. the sync request made on step 2 completes
           // 6. It wipes out sync error
-          const invalid =
-            this.validationRequests.get(name).value !== this.getValue(name);
+          const invalid = !request || request.value !== this.getValue(name);
           if (!stale && !invalid) {
             debug('FINISH', uuid);
             this.validated(name, res);
@@ -1244,9 +1246,9 @@ export class FormController {
         })
         .catch(err => {
           this.state.validating = this.state.validating - 1;
-          const stale = this.validationRequests.get(name).uuid !== uuid;
-          const invalid =
-            this.validationRequests.get(name).value !== this.getValue(name);
+          const request = this.validationRequests.get(name);
+          const stale = !request || request.uuid !== uuid;
+          const invalid = !request || request.value !== this.getValue(name);
           if (!stale && !invalid) {
             debug('FINISH', uuid);
             this.validated(name, err.message);

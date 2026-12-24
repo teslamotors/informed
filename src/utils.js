@@ -55,7 +55,7 @@ export function debounce(func, timeout = 300) {
 export class Elon {
   // Static functions
   static inspect(validators) {
-    // Create validation funciton
+    // Create validation function
     return (value, values) => {
       for (let i = 0; i < validators.length; i++) {
         // get validator
@@ -404,7 +404,7 @@ const getFormatter = (formatter, value, full) => {
     return formatterFromString(formatter);
   }
 
-  // If mask is a function use it to genreate current mask
+  // If mask is a function use it to generate current mask
   if (typeof formatter === 'function') {
     const frmtr = formatter(value, full);
 
@@ -628,7 +628,7 @@ export const informedFormatter = (val, frmtr, old, full, dir) => {
         // If the current character does not match and matcher is a stirng
         // "1" != "+"
         else if (!match && typeof matcher === 'string') {
-          // Special check for 123a ---> dont want "+1 123-"
+          // Special check for 123a ---> don't want "+1 123-"
           // Special check for 1234 ---> DO want "+1 123-4"
           if (vIndex != chars.length) formatted.push(matcher);
         }
@@ -1178,7 +1178,7 @@ export const computeFieldsFromSchema = (schema, onlyValidateSchema) => {
           newItem.thenProps = {};
           Object.keys(item.then.properties).forEach(name => {
             if (!fields.includes(name)) {
-              // This is a completley new field!
+              // This is a completely new field!
               newItem.then.properties[name] = item.then.properties[name];
             } else {
               // This field has been spotted above, and therefore is just new properties based on conditional

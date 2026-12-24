@@ -111,7 +111,7 @@ export default function Intro() {
           <li>Scope: ability to scope ( group ) fields</li>
           <li>Schema: ability to render forms based on pure JSON schema</li>
           <li>
-            Dynaic: ability to hide and show fields ( render and unrender ) and
+            Dynamic: ability to hide and show fields ( render and unrender ) and
             either cleanup or maintain state of unmounted fields
           </li>
           <li>

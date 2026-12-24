@@ -251,12 +251,12 @@ export class ObjectMap {
       // Example:
       // path = 'foo.bar'
       // foo.bar = 'baz'
-      // removing foo.bar from the object completley
+      // removing foo.bar from the object completely
       else if (
         !pathToArrayElem(path) &&
         ObjectMap.get(object, path) !== undefined
       ) {
-        debug('Special case REMOVING', path, 'from object completley');
+        debug('Special case REMOVING', path, 'from object completely');
         ObjectMap.delete(object, path);
       }
     }

@@ -135,7 +135,7 @@ describe('Utils', () => {
 
     const fmtr = ['+', '1', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
 
-    it('undefiend  ----> undefined', () => {
+    it('undefined  ----> undefined', () => {
       const { value } = informedFormat(undefined, fmtr);
       expect(value).toEqual(undefined);
     });

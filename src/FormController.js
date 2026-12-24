@@ -249,7 +249,7 @@ export class FormController {
 
   setValues(values) {
     this.fieldsMap.forEach(fieldMeta => {
-      // Get value out of values object basd on path
+      // Get value out of values object based on path
       const val = ObjectMap.get(values, fieldMeta.current.name);
       fieldMeta.current.fieldApi.setValue(val);
     });
@@ -271,7 +271,7 @@ export class FormController {
 
   setTheseValues(values) {
     this.fieldsMap.forEach(fieldMeta => {
-      // Get value out of values object basd on path
+      // Get value out of values object based on path
       const val = ObjectMap.get(values, fieldMeta.current.name);
       // Only set if it is there
       if (val != null) {
@@ -355,7 +355,7 @@ export class FormController {
         }
         ObjectMap.set(this.state.maskedValues, name, value);
       } else {
-        debug(`Setting ${name}'s value to undefiend`);
+        debug(`Setting ${name}'s value to undefined`);
         ObjectMap.set(this.state.values, name, undefined);
         ObjectMap.set(this.state.modified, name, undefined);
         ObjectMap.set(this.state.maskedValues, name, undefined);
@@ -1326,7 +1326,7 @@ export class FormController {
       '----------------------------- Resetting Form -----------------------------'
     );
 
-    // There are cases where we dont want to blow away all the form values
+    // There are cases where we don't want to blow away all the form values
     if (this.options.current.resetOnlyOnscreen) {
       debug('Resetting only onscreen inputs');
       this.state.initialValues = this.options.current.initialValues ?? {};

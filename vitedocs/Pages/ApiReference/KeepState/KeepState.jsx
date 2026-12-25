@@ -36,7 +36,7 @@ export const KeepState = () => {
           </li>
         </ol>
         The reason for informeds <code>memory</code> is for usecases where you
-        dont want the value to be saved and submitted but may want a user to
+        don't want the value to be saved and submitted but may want a user to
         recover from an accidental fat finger.
         <br />
         <br />

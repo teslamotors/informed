@@ -40,7 +40,7 @@ const useMultistepStep = ({
     relevanceDeps
   });
 
-  // Cleanup on irrelivant
+  // Cleanup on irrelevant
   useEffect(
     () => {
       if (!isRelevant && !keepState) {

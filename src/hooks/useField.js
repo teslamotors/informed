@@ -92,7 +92,7 @@ export const useField = ({
   evaluateWhen,
   ...userProps
 }) => {
-  // For backwards compatability
+  // For backwards compatibility
   const n = userName ?? field;
 
   // Because it could be scoped
@@ -286,7 +286,7 @@ export const useField = ({
     [name]
   );
 
-  // Cleanup on irrelivant
+  // Cleanup on irrelevant
   // Note: important to use the update effect so we dont call this on first render
   useUpdateEffect(
     () => {
@@ -325,7 +325,7 @@ export const useField = ({
         keepIt = true;
       }
       // Need to check relevance because we DONT
-      // want to keep if we are irrelivant
+      // want to keep if we are irrelevant
       else if (relevantContext && !relevantContext.relevant()) {
         keepIt = false;
       }

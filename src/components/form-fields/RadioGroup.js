@@ -13,12 +13,12 @@ export const RadioGroup = props => {
     ...props
   };
 
-  const { label, id, options, children } = userProps;
+  const { label, id, options, children, className } = userProps;
   const { showError, error } = fieldState;
 
   return (
     <RadioGroupContext.Provider value={groupContext}>
-      <fieldset aria-describedby={`${id}-error`}>
+      <fieldset className={className} aria-describedby={`${id}-error`}>
         {label ? <legend>{label}</legend> : null}
         {options
           ? options.map(option => (

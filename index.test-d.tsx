@@ -338,9 +338,13 @@ export const UseFieldStateTest = () => (
 
 /* ------------------------- otherShit ------------------------- */
 
+declare const arrayFieldProps: Parameters<typeof ArrayField>[0];
+expectType<unknown[] | undefined>(arrayFieldProps.initialValue);
+
 const ComponentUsingOtherShit = () => {
 
   const arrayFieldApiRef = useRef();
+  const friends = [{ name: 'Joe', age: 29 }, { name: 'Sam', age: 31 }];
  
   return (
     <>
@@ -357,7 +361,7 @@ const ComponentUsingOtherShit = () => {
         }
       </FormStateAccessor>
       {/* ---------- Array Field ---------- */}
-      <ArrayField name="friends" initialValue={[{ name: 'Joe', age: 29}]} arrayFieldApiRef={arrayFieldApiRef}>
+      <ArrayField name="friends" initialValue={friends} arrayFieldApiRef={arrayFieldApiRef}>
           {({ add }) => {
             return (
               <>

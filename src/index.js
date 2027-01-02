@@ -19,6 +19,8 @@ import { FormFields } from './components/FormFields';
 import { Multistep } from './components/Multistep';
 import { Informed } from './components/Informed';
 
+import { createLongMemoryProvider } from './longMemoryProvider';
+
 import { FormStateAccessor } from './components/FormStateAccessor';
 
 import { useForm } from './hooks/useForm';
@@ -98,5 +100,6 @@ export {
   FormFields,
   Multistep,
   Elon,
-  Informed
+  Informed,
+  createLongMemoryProvider
 };
